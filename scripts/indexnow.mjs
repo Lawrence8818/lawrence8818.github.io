@@ -85,12 +85,20 @@ if (mode === 'manifest') {
       keyLocation: origin + '/' + k + '.txt',
       urlList: paths.map((p) => origin + p),
     };
-    const r = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json; charset=utf-8' },
-      body: JSON.stringify(body),
-    });
-    console.log('IndexNow 回应:HTTP ' + r.status + ' · 提交 ' + paths.length + ' 个网址');
+    // 验证文件刚上线的头一两分钟,对方可能还读不到(回 403),所以等一下再试
+    const waits = [0, 30, 60, 120];
+    let r;
+    for (const [i, w] of waits.entries()) {
+      if (w) await new Promise((ok) => setTimeout(ok, w * 1000));
+      r = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(body),
+      });
+      console.log('IndexNow 回应:HTTP ' + r.status + ' · 提交 ' + paths.length + ' 个网址' + (i ? '(第 ' + (i + 1) + ' 次)' : ''));
+      if (r.status === 200 || r.status === 202) break;
+      if (r.status !== 403 && r.status !== 429 && r.status < 500) break; // 重试也没用的错误
+    }
     if (r.status !== 200 && r.status !== 202) {
       console.error(await r.text());
       process.exit(1);

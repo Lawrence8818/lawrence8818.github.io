@@ -36,6 +36,7 @@ const transcript = zhNotes?.body
 
 const all = (await getCollection('videos'))
   .filter((v) => v.id !== video.id && v.data.category === video.data.category)
+  .sort((a, b) => a.id.localeCompare(b.id))
   .slice(0, 3);
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;

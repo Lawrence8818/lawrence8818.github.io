@@ -168,7 +168,7 @@ const pageTitle = loc
   ? (T.compareTitle ?? pick(lang, `${loc} New Launches: {n} Projects Compared`, `${loc} 新盘：{n} 个项目对比`)).replace('{n}', n)
   : pick(lang, `Buying Property in ${area.data.name} — New-Launch Advice`, `在 ${area.data.name} 买房 — 新盘建议`);
 const guides = (await getCollection(zh ? 'guidesZh' : 'guides', ({ data }) => !data.draft))
-  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.publishDate.valueOf() - a.data.publishDate.valueOf() || a.id.localeCompare(b.id))
   .slice(0, 3);
 ---
 

@@ -16,7 +16,8 @@ const zh = lang === 'zh';
 const videos = (await getCollection('videos')).sort(
   (a, b) =>
     Number(b.data.featured) - Number(a.data.featured) ||
-    b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+    b.data.publishDate.valueOf() - a.data.publishDate.valueOf() ||
+    a.id.localeCompare(b.id)
 );
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
