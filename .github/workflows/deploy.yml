@@ -43,6 +43,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # IndexNow:趁旧版还在线上,先比出这次哪些页面变了(见 scripts/indexnow.mjs)
+      - name: List pages changed since the live version
+        continue-on-error: true
+        run: node scripts/indexnow.mjs diff indexnow-changed.json
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: indexnow-changed
+          path: indexnow-changed.json
+          if-no-files-found: ignore
+          retention-days: 7
 
   deploy:
     needs: build
@@ -53,3 +64,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # 部署完成后,把有变化的网址通知 Bing 等搜索引擎。
+  # 这一步失败不影响网站上线(continue-on-error)。
+  indexnow:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-changed
+      - name: Submit changed URLs to IndexNow
+        run: node scripts/indexnow.mjs submit indexnow-changed.json
