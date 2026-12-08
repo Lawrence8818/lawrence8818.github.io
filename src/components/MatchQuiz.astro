@@ -20,7 +20,9 @@ const ALLPROPS = href(lang, '/allproperties/');
 // page (src/pages/properties/index.astro) so the count equals what the full
 // filter UI would show. Budget is matched on the monthly instalment — selling
 // prices are never sent to the browser.
-const live = (await getCollection('properties')).filter((p) => !p.data.soldOut);
+const live = (await getCollection('properties'))
+  .filter((p) => !p.data.soldOut)
+  .sort((a, b) => a.id.localeCompare(b.id)); // 固定顺序:只用来计数,顺序不影响结果
 const parseSize = (s?: string) => {
   const nums = ((s || '').match(/[\d,]+/g) || [])
     .map((n) => parseInt(n.replace(/,/g, ''), 10))

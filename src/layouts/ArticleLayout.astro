@@ -32,7 +32,7 @@ const categoryLabel = pick(lang, category, GUIDE_CATEGORY_ZH[category] ?? catego
 // 相关文章:同一分类的排前面,再用其他文章补到三篇
 const others = (await getCollection(lang === 'zh' ? 'guidesZh' : 'guides', ({ data }) => !data.draft))
   .filter((g) => g.id !== slug)
-  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf() || a.id.localeCompare(b.id));
 const relatedGuides = [
   ...others.filter((g) => g.data.category === category),
   ...others.filter((g) => g.data.category !== category),

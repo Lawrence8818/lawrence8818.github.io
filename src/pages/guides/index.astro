@@ -9,7 +9,7 @@ import { GUIDE_CATEGORY_ZH } from '../../i18n/guides';
 // 这个模板同时出英文页(/guides/)和中文页(/zh/guides/)
 const lang = langOf(Astro);
 const guides = (await getCollection(lang === 'zh' ? 'guidesZh' : 'guides', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf() || a.id.localeCompare(b.id));
 
 const categories = ['The Buying Process', 'Avoiding Pitfalls', 'Loans & Financing', 'Buying Basics'] as const;
 const byCategory = categories

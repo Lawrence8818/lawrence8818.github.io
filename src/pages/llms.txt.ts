@@ -13,12 +13,12 @@ export const GET: APIRoute = async ({ site }) => {
   const abs = (path: string) => new URL(`${base}${path}`, site).href;
 
   const guides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+    (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime() || a.id.localeCompare(b.id),
   );
   const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
   const properties = (await getCollection('properties')).sort((a, b) => a.data.order - b.data.order);
   const videos = (await getCollection('videos')).sort(
-    (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+    (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime() || a.id.localeCompare(b.id),
   );
 
   // "Kuala Lumpur, Selangor, Johor and Penang"

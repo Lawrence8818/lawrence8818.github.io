@@ -4,7 +4,7 @@
 
 ---
 
-## 📌 现行规则(2026-11-11 定下,2026-12-03 更新,全站适用)
+## 📌 现行规则(2026-11-11 定下,2026-12-08 更新,全站适用)
 
 这一节是你最近定下来的规矩。以后做新页面、改旧页面,都照这里走;
 和下面旧章节有冲突的,**以这一节为准**。
@@ -144,6 +144,14 @@
 - **All Properties 页**的大标题是 "All Properties"(不是 "Featured Properties",那是首页版块的名字),
   并且带有项目清单标记,让搜索引擎和 AI 读得出这是全部项目的目录。
 - **落地页的标题和描述是各页手写的**,不受上面的自动规则管。
+- **落地页的 FAQ 标记是自动加的**:9 个落地页(中英文共 18 页)页面上的问答,构建时会原文生成
+  给搜索引擎和 AI 看的 FAQ 标记(`scripts/enrich-landing-pages.mjs`)。改了页面上的问答,标记自动跟着变。
+- **IndexNow(2026-12-08 上线)**:网站每次更新后,自动把**有变化的页面**通知 Bing 等搜索引擎
+  (ChatGPT、Copilot 的搜索用 Bing 的资料)。内容没变的日子不会提交。不用你做任何事。
+  - 做法在 `scripts/indexnow.mjs`;验证文件是 `public/41a3e4d187dbcfad3cb8979192521be0.txt`,**不要删也不要改名**。
+  - Google 不用 IndexNow,它靠 sitemap —— 要在 Google Search Console 提交
+    `https://www.lawrencelawproperty.com/sitemap-index.xml`。
+  - 通知只是请搜索引擎来看,收不收录、排第几由它们决定。
 - **站内链接一律以 `/` 结尾**(2026-12-03):例如 `/allproperties/`、`/spasignings/`。
   少了结尾的 `/`,访客点了会先跳转一次(301)才到页面,Google 也要多走一步。
   2026-12-03 修好了页尾的 Properties 和 Testimonials 两个链接;新加链接时照这个写法。
