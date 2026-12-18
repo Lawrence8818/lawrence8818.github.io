@@ -173,9 +173,12 @@ export function sourceStrings(html) {
 const escAttr = (s, q) => s.replace(/&(?![a-z#0-9]+;)/gi, '&amp;').replace(q === '"' ? /"/g : /'/g, q === '"' ? '&quot;' : '&#39;');
 const escJs = (s, q) => s.replace(/\\/g, '\\\\').replace(new RegExp(q, 'g'), '\\' + q).replace(/\n/g, '\\n');
 
-/** 中文页的版面微调:汉字不拉宽字距、不用斜体,字体接上系统的中文字体 */
+/** 中文页的版面微调:汉字不拉宽字距、不用斜体,字体接上系统的中文字体。
+ *  正文字体要写出完整的字体清单:2026-12-18 前这里写的是 body{font-family:inherit},
+ *  body 从 html 继承到的是浏览器默认字体,所以中文落地页的正文全变成 Times New Roman。 */
 const ZH_STYLE = `<style data-zh>
-html[lang="zh-Hans"] body,html[lang="zh-Hans"] button,html[lang="zh-Hans"] input,html[lang="zh-Hans"] select,html[lang="zh-Hans"] textarea{font-family:inherit}
+html[lang="zh-Hans"] body{font-family:'Figtree',system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif}
+html[lang="zh-Hans"] button,html[lang="zh-Hans"] input,html[lang="zh-Hans"] select,html[lang="zh-Hans"] textarea{font-family:inherit}
 html[lang="zh-Hans"] *{letter-spacing:0 !important;font-style:normal !important;font-synthesis:none}
 html[lang="zh-Hans"] h1,html[lang="zh-Hans"] h2,html[lang="zh-Hans"] h3{line-height:1.3 !important;word-break:normal;overflow-wrap:anywhere}
 html[lang="zh-Hans"] body{line-break:strict}
