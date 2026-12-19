@@ -249,6 +249,12 @@
 
 ### 18. 新落地页:先给 A/B/C 三个排版,确认 OK 才上线(2026-12-18 定下)
 
+- **固定流程(2026-12-19 定下)**:每有新项目,Lawrence 会把该项目的 **sales kit** 发到这个对话,
+  Claude 就照他存好的 **landing page skill**(`landing-page`)整套走:
+  ① 从 sales kit 锁定项目事实(缺的写明,不编)→ ② 做落地页 A/B/C 三个排版 + 比较页 →
+  ③ 合规检查(skill 的 copy-compliance + 发展商广告规定)→ ④ 关键词 Stage 1 候选清单(全部 UNVALIDATED)
+  → ⑤ 流程 SOP 页(含填好的 Gemini prompt 和 Stage 3 prompt)→ ⑥ Lawrence 拿 Gemini 报告回来后,
+  出带 Copy 按钮的广告文案工具页。中文版落地页同时做好。
 - 做新项目落地页时,**一定先做 A、B、C 三个不同排版**给 Lawrence 选,不能只给一个设计。
   三个选项内容相同(文字、户型、问答都一样),只有排版和风格不同,
   并附一个比较页(每个选项的电脑版、手机版第一屏并排,标明 A / B / C,附完整页面链接)。
