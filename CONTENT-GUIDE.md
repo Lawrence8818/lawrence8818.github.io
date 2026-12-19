@@ -261,6 +261,15 @@
 - Lawrence 选定排版(可以混搭)→ 照他的意见修改 → 再给他看。
 - **他确认没有其他修改、明确说 OK 之后才上线**。没说 OK 之前,不加进网站、不改 Project-Info-Master。
 - EXSIM 项目另外要等拿到 APDL(广告准证)号码填进页尾披露栏才能上线。
+- **设计重点一律以该项目的定位(positioning)为主**(Lawrence 定的规则,2026-12-19 写进这里):
+  先问清楚这个项目卖给谁、主打什么(自住还是投资、核心卖点),首屏、卖点、问答都围绕这个定位写;
+  对定位没帮助的资料(例如地段面积几英亩)就不放。Lawrence 有讲到的地理优势和卖点一定要带出来。
+  - 例:Camdenz Suites = **投资型**。主打低密度(249 个单位)、EXSIM 自家 Mana Mana 托管短租、
+    靠近 MITEC、约 5 分钟到 Solaris Dutamas / Publika,租客是来参展和商务出差的外国人。
+    1.17 英亩不写。
+  - ⚠ 和发展商广告规定冲突时要先讲清楚:EXSIM 的规定写「ANYTHING RELATED TO AIRBNB (DEPENDS ON
+    PROPERTY TYPE)」不准宣传;Camdenz 的 sales kit 自己有写 Mana Mana 托管,Lawrence 决定照写。
+    页面只写由谁托管、租客从哪里来,不写任何租金、回报率或保证的字眼。
 - 来历:2026-12-18 做 Camdenz Suites 时只给了一个设计;同步过来的 landing page skill 里没有这一步,
   所以写在这里,以后不管哪个对话都照做。
 
