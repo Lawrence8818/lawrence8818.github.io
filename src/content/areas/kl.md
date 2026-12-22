@@ -26,7 +26,7 @@ Kuala Lumpur is the ceiling of Malaysian property prices, and also the city with
 Skyline, landmarks, an international buyer market. Suited to high-budget buyers chasing location and long-term rental holders; the value lies in choosing the right project and floor, and the negotiation room is often bigger than you'd imagine.
 
 ### International communities (Mont Kiara / Sri Hartamas / Desa ParkCity)
-Expatriates, international schools, mature community management, and a resilient rental market. It balances comfort for own stay with value retention, at the cost of the unit price and management fees.
+Expatriates, international schools, mature community management, and a resilient rental market. It balances comfort for own stay with value retention, at the cost of the unit price and management fees. New in this segment: [Sri Hartamas Suites by EXSIM](/srihartamasexsim/), 249 freehold suites about 9 minutes by road from MITEC.
 
 ### The high-value own-stay belt (Cheras / Setapak / Kepong / OUG)
 A Chinese-community heartland, mature living amenities and a friendly total price — the main battleground for first-time buyers and small families. New projects along the MRT line are especially worth watching.

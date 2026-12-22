@@ -35,7 +35,7 @@ export function agentSchema(siteUrl: string) {
     '@type': 'RealEstateAgent',
     '@id': agentId(siteUrl),
     name: SITE.name,
-    alternateName: [SITE.nameZh, `Lawrence Law ${SITE.nameZh}`],
+    alternateName: ['Law Chee Chiuan', SITE.nameZh, `Lawrence Law ${SITE.nameZh}`],
     description:
       `${SITE.tagline}. Registered estate negotiator in Malaysia (${SITE.renNumber}), ` +
       `in real estate since ${SITE.since}. Areas served: ${SITE.serviceAreas.join(', ')}.`,
@@ -71,7 +71,7 @@ export function profileSchema(opts: { siteUrl: string; url: string; description:
       '@type': 'Person',
       '@id': personId(opts.siteUrl),
       name: SITE.name,
-      alternateName: SITE.nameZh,
+      alternateName: ['Law Chee Chiuan', SITE.nameZh],
       jobTitle: 'Registered Estate Negotiator',
       description: opts.description,
       url: opts.url,
