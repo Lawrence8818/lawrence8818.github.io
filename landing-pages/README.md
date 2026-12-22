@@ -157,3 +157,13 @@ Testimonial)已作为 Astro 页面重建,合计已搬 14 页。
   Queenswoodz 原指 thequeenswoodz.com,已按 Lawrence 决定改掉;另 4 页原本完全没有)
 - deviaexsim 有 10 处 "To be confirmed"(brochure 无 APDL 资料)
 - 5 页从 Google Fonts 外链字体(queenswoodz 已内嵌)—— 广告拦截器可能导致字体回退
+
+## 图片在构建时自动拆出去(2026-12-22)
+
+源文件照旧把图片内嵌(base64),不用改做法。构建最后一步 `scripts/extract-landing-images.mjs`
+会把成品里的图片拆到 `dist/images/landing/<slug>/`,HTML 从 2–4.5 MB 变成约 100 KB。
+
+- 原因:Googlebot 每个 HTML 只读前 2 MB,之前 8 个落地页有一半以上的文字 Google 读不到。
+- 图片文件名取自 `alt`,所以 `alt` 要写清楚;没有 `og:image` 的页面会用第一张大图当分享预览。
+- 拆完仍超过 1 MB 会让构建失败,不要绕过,找出是什么东西太大。
+- 落地页标题要带买家会搜的词(项目名 + 地区 + Floor Plans / Instalment),只写页面上真有的内容。
