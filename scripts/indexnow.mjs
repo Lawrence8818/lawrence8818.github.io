@@ -40,6 +40,58 @@ const fingerprint = (html) =>
     .digest('hex')
     .slice(0, 16);
 
+// ---- sitemap 的更新日期(lastmod) ----
+// Google 会看 lastmod 决定先回来重读哪些页,前提是日期要真实。所以只看读者看得到的
+// 内容(标题、描述、正文文字):正文变了才换成今天,改页脚、改样式不算。
+// 日期跟着 indexnow-manifest.json 存在线上,下次构建拿回来接着用。
+const contentHash = (html) => {
+  const pick = (r) => (html.match(r) || [])[1] || '';
+  const body = pick(/<main[^>]*>([\s\S]*)<\/main>/i) || pick(/<body[^>]*>([\s\S]*)<\/body>/i);
+  const words = body.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  return createHash('sha256')
+    .update(pick(/<title>([\s\S]*?)<\/title>/i) + '|' + pick(/<meta name="description" content="([^"]*)"/i) + '|' + words)
+    .digest('hex')
+    .slice(0, 12);
+};
+// 第一次启用时线上还没有日期:落地页在这一天拆出图片、Google 才读得到全文,用这个日期;
+// 其他页面不编日期,等正文真的改了才写。
+const FIRST = '2026-12-22';
+const landing = new Set(readdirSync(ROOT + 'landing-pages').filter((n) => n.endsWith('.html')).map((n) => n.slice(0, -5)));
+const isLanding = (p) => landing.has(p.replace(/^\/(zh\/)?/, '').replace(/\/$/, ''));
+
+async function liveManifest(origin) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(origin + '/' + MANIFEST, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+      if (r.ok) return await r.json();
+      if (r.status === 404) return null;
+    } catch {}
+  }
+  console.log('拿不到线上的清单,更新日期从头记起(本机构建出现这句属正常)');
+  return null;
+}
+
+function stampSitemap(m, old) {
+  const today = new Date().toISOString().slice(0, 10);
+  m.mod = {};
+  let dated = 0;
+  for (const p of Object.keys(m.pages)) {
+    const hash = contentHash(readFileSync(DIST + p.replace(/^\//, '') + (p.endsWith('/') ? 'index.html' : ''), 'utf8'));
+    const was = old?.mod?.[p];
+    const date = was ? (was[0] === hash ? was[1] : today) : old?.mod ? today : isLanding(p) ? FIRST : null;
+    m.mod[p] = [hash, date];
+    if (date) dated++;
+  }
+  for (const n of readdirSync(DIST).filter((n) => /^sitemap-\d+\.xml$/.test(n))) {
+    const xml = readFileSync(DIST + n, 'utf8').replace(/<loc>([^<]+)<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?/g, (_, u) => {
+      const d = m.mod[new URL(u).pathname]?.[1];
+      return '<loc>' + u + '</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '');
+    });
+    writeFileSync(DIST + n, xml);
+  }
+  return dated;
+}
+
 function buildManifest() {
   const urls = sitemapUrls();
   if (!urls.length) throw new Error('dist 里没有 sitemap —— 要在 astro build 之后跑');
@@ -58,8 +110,9 @@ const [mode, file] = process.argv.slice(2);
 
 if (mode === 'manifest') {
   const m = buildManifest();
+  const dated = stampSitemap(m, await liveManifest(m.origin));
   writeFileSync(DIST + MANIFEST, JSON.stringify(m));
-  console.log('IndexNow 清单:' + Object.keys(m.pages).length + ' 页');
+  console.log('IndexNow 清单:' + Object.keys(m.pages).length + ' 页 · sitemap 有更新日期的:' + dated + ' 页');
 } else if (mode === 'diff') {
   const now = JSON.parse(readFileSync(DIST + MANIFEST, 'utf8'));
   let old = null;
