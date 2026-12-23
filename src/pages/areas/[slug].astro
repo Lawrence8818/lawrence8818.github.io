@@ -236,7 +236,7 @@ const guides = (await getCollection(zh ? 'guidesZh' : 'guides', ({ data }) => !d
             {pick(lang, 'Sorted from the lowest estimated monthly instalment, with size range, tenure and expected completion. Tap a project for its layouts and common questions.', '按预估月供从低到高排，列出面积、地契和预计完工时间。点项目名称可以看户型和常见问题。')}
           </p>
           {/* 手机:一个项目一格,不用左右滑 */}
-          <ul class="divide-y divide-border rounded-[4px] border border-border bg-white sm:hidden">
+          <ul class="divide-y divide-border rounded-[4px] border border-border bg-white md:hidden">
             {areaProjects.map((p) => (
               <li>
                 <a href={href(lang, `/properties/${p.id}/`)} class="block px-4 py-3">
@@ -251,15 +251,16 @@ const guides = (await getCollection(zh ? 'guidesZh' : 'guides', ({ data }) => !d
               </li>
             ))}
           </ul>
-          <div class="hidden overflow-x-auto rounded-[4px] border border-border sm:block">
+          {/* 宽屏时表格比正文宽一点,五栏才放得下,右边的完工时间不会被切掉 */}
+          <div class="hidden overflow-x-auto rounded-[4px] border border-border md:block lg:-mx-16">
             <table class="w-full min-w-[600px] border-collapse text-left text-[15px]">
               <thead class="bg-navy-900 text-white">
                 <tr>
-                  <th scope="col" class="px-4 py-3 font-semibold">{pick(lang, 'Project', '项目')}</th>
-                  <th scope="col" class="px-4 py-3 font-semibold">{pick(lang, 'Monthly from', '月供（起）')}</th>
-                  <th scope="col" class="px-4 py-3 font-semibold">{pick(lang, 'Sizes', '面积')}</th>
-                  <th scope="col" class="px-4 py-3 font-semibold">{pick(lang, 'Tenure', '地契')}</th>
-                  <th scope="col" class="px-4 py-3 font-semibold">{pick(lang, 'Completion', '完工')}</th>
+                  <th scope="col" class="px-3 py-3 font-semibold lg:px-4">{pick(lang, 'Project', '项目')}</th>
+                  <th scope="col" class="px-3 py-3 font-semibold lg:px-4">{pick(lang, 'Monthly from', '月供（起）')}</th>
+                  <th scope="col" class="px-3 py-3 font-semibold lg:px-4">{pick(lang, 'Sizes', '面积')}</th>
+                  <th scope="col" class="px-3 py-3 font-semibold lg:px-4">{pick(lang, 'Tenure', '地契')}</th>
+                  <th scope="col" class="px-3 py-3 font-semibold lg:px-4">{pick(lang, 'Completion', '完工')}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-border bg-white">
@@ -267,14 +268,14 @@ const guides = (await getCollection(zh ? 'guidesZh' : 'guides', ({ data }) => !d
                   const i = inst(p.data);
                   return (
                     <tr>
-                      <th scope="row" class="px-4 py-3 font-semibold">
+                      <th scope="row" class="px-3 py-3 font-semibold lg:px-4">
                         <a href={href(lang, `/properties/${p.id}/`)} class="text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-600">{p.data.name}</a>
                         {mixedPlaces && <span class="mt-0.5 block text-[13px] font-normal text-ink/60">{p.data.location}</span>}
                       </th>
-                      <td class="px-4 py-3 font-semibold whitespace-nowrap text-navy-900">{i.text}</td>
-                      <td class="px-4 py-3 whitespace-nowrap">{sizeOf(p.data.layoutSize)}</td>
-                      <td class="px-4 py-3">{tenureOf(p.data.tenure)}</td>
-                      <td class="px-4 py-3 whitespace-nowrap">{doneOf(p.data.completion)}</td>
+                      <td class:list={['px-3 py-3 font-semibold text-navy-900 lg:px-4', p.data.monthly ? 'whitespace-nowrap' : 'lg:whitespace-nowrap']}>{i.text}</td>
+                      <td class="px-3 lg:px-4 py-3 whitespace-nowrap">{sizeOf(p.data.layoutSize)}</td>
+                      <td class="px-3 lg:px-4 py-3">{tenureOf(p.data.tenure)}</td>
+                      <td class="px-3 lg:px-4 py-3 whitespace-nowrap">{doneOf(p.data.completion)}</td>
                     </tr>
                   );
                 })}
