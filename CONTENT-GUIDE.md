@@ -150,8 +150,8 @@
   (ChatGPT、Copilot 的搜索用 Bing 的资料)。内容没变的日子不会提交。不用你做任何事。
   - 做法在 `scripts/indexnow.mjs`;验证文件是 `public/41a3e4d187dbcfad3cb8979192521be0.txt`,**不要删也不要改名**。
   - Google 不用 IndexNow,它靠 sitemap —— 要在 Google Search Console 提交
-  - **sitemap 更新日期(2026-12-23)**:`scripts/indexnow.mjs manifest` 会给 sitemap 写 `lastmod`。只看标题、描述和正文文字,真的改了才换成当天;改页脚、样式不算。日期存在线上的 `indexnow-manifest.json`,不用手动填。
     `https://www.lawrencelawproperty.com/sitemap-index.xml`。
+  - **sitemap 更新日期(2026-12-23)**:`scripts/indexnow.mjs manifest` 会给 sitemap 写 `lastmod`。只看标题、描述和正文文字,真的改了才换成当天;改页脚、样式不算。日期存在线上的 `indexnow-manifest.json`,不用手动填。
   - 通知只是请搜索引擎来看,收不收录、排第几由它们决定。
 - **站内链接一律以 `/` 结尾**(2026-12-03):例如 `/allproperties/`、`/spasignings/`。
   少了结尾的 `/`,访客点了会先跳转一次(301)才到页面,Google 也要多走一步。
